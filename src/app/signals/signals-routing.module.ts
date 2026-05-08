@@ -13,7 +13,7 @@ const routes: Routes = [
       { path: 'counter', component: CounterPageComponent },
       { path: 'user-info', component: UserInfoPageComponent },
       { path: 'properties', component: PropertiesPageComponent },
-      { path: 'counter', component: CounterPageComponent },
+      { path: '**', redirectTo: 'counter' },
     ]
   }
 ];
