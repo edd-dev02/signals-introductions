@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { User } from '../../interfaces/user.interface';
 
 @Component({
   selector: 'app-properties-page',
@@ -7,8 +8,38 @@ import { Component } from '@angular/core';
 })
 export class PropertiesPageComponent {
 
-  onFieldUpdated(field: string, value: string) {
-    console.log(field, value);
+  public user = signal<User>({
+    id: 1,
+    name: "Leanne Graham",
+    username: "Bret",
+    email: "Sincere@april.biz",
+    phone: "1-770-736-8031 x56442",
+    website: "hildegard.org",
+  })
+
+  onFieldUpdated(field: keyof User, value: string) {
+    
+    this.user.update( current => {
+
+      switch(field) {
+        case 'email':
+          current.email = value;
+          break;
+        case 'name':
+          current.name = value;
+          break;
+        case 'username':
+          current.username = value;
+          break;
+        case 'id':
+          current.id = Number( value );
+          break;
+        
+      }
+
+      return current;
+    })
+
   }
 
 }
