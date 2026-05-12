@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, effect, signal, WritableSignal } from '@angular/core';
 import { User } from '../../interfaces/user.interface';
 
 @Component({
@@ -8,6 +8,8 @@ import { User } from '../../interfaces/user.interface';
 })
 export class PropertiesPageComponent {
 
+  public counter: WritableSignal<number> = signal(10);
+
   public user = signal<User>({
     id: 1,
     name: "Leanne Graham",
@@ -16,6 +18,11 @@ export class PropertiesPageComponent {
     phone: "1-770-736-8031 x56442",
     website: "hildegard.org",
   })
+
+  // effect() dispara una acción secundaria, el efecto se limpia automáticamente
+  public userChangedEffect = effect( () => {
+    console.log(this.counter());
+  });
 
   onFieldUpdated(field: keyof User, value: string) {
     
@@ -40,6 +47,10 @@ export class PropertiesPageComponent {
       return current;
     })
 
+  }
+
+  public increaseBy(value: number): void {
+    this.counter.update(current => current + value);
   }
 
 }

@@ -3,31 +3,21 @@
 
 <div class="row">
     <div class="col-6">
-        <input #txtEmail
-            type="text" 
-            class="form-control mb-2"
-            (input)="onFieldUpdated('email', txtEmail.value)"
-            [value]="user().email"
-        >
+        <input #txtEmail type="text" class="form-control mb-2" (input)="onFieldUpdated('email', txtEmail.value)"
+            [value]="user().email">
 
-        <input #txtName
-            type="text" 
-            class="form-control mb-2"
-            (input)="onFieldUpdated('name', txtName.value)"
-            [value]="user().name"
-        >
+        <input #txtName type="text" class="form-control mb-2" (input)="onFieldUpdated('name', txtName.value)"
+            [value]="user().name">
 
-        <input #txtUsername
-            type="text" 
-            class="form-control mb-2"
-            (input)="onFieldUpdated('username', txtUsername.value)"
-            [value]="user().username"
-        >
+        <input #txtUsername type="text" class="form-control mb-2"
+            (input)="onFieldUpdated('username', txtUsername.value)" [value]="user().username">
     </div>
 
     <div class="col-6">
         <pre>
             {{ user() | json }}
         </pre>
+
+        <button class="btn btn-primary" (click)="increaseBy(+1)">+1</button>
     </div>
 </div>
